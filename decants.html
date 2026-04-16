@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decants - Medina Fragrances</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.8 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- Tu CSS Personalizado -->
+    <link rel="stylesheet" href="css/Styles.css">
+    
+    <style>
+        /* Estilos Específicos para Decants y Modal */
+        .decant-card {
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+        .decant-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+        }
+        .decant-img-wrapper {
+            background-color: #f8f9fa;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .decant-img-wrapper img {
+            max-height: 200px;
+            max-width: 100%;
+        }
+        .size-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--color-red);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        
+        /* Estilos del Selector de Tamaño en el Modal */
+        .size-selector {
+            display: flex;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+        .size-option {
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #333;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .size-option:hover {
+            border-color: #333;
+        }
+        .size-option.active {
+            border-color: #000;
+            background-color: #000;
+            color: #fff;
+        }
+        
+        /* Botones del Modal */
+        .btn-modal-primary {
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #000;
+            padding: 1rem;
+            width: 100%;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        .btn-modal-primary:hover {
+            background-color: var(--color-red);
+            border-color: var(--color-red);
+            color: #fff;
+        }
+        .btn-modal-secondary {
+            background-color: #fff;
+            color: #000;
+            border: 1px solid #000;
+            padding: 1rem;
+            width: 100%;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        .btn-modal-secondary:hover {
+            background-color: #000;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar text-center py-2">
+    <small>ENVÍO GRATIS EN PEDIDOS MAYORES A S/. 350 - LIMA</small>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-name">MEDINA FRAGRANCES</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogo.html">CATÁLOGO</a></li>
+          <li class="nav-item"><a class="nav-link" href="marcas.html">MARCAS</a></li>
+          <li class="nav-item"><a class="nav-link active" href="decants.html">DECANTS</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">CONTACTO</a></li>
+        </ul>
+      </div>
+      <div class="navbar-nav flex-row gap-3 align-items-center">
+        <div class="user-menu">
+          <a class="nav-link" href="#" onclick="showLoginModal()"><i class="bi bi-person"></i></a>
+        </div>
+        <a class="nav-link" href="#"><i class="bi bi-search"></i></a>
+        <a class="nav-link position-relative" href="#" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+          <i class="bi bi-bag"></i>
+          <span class="cart-counter position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem; display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="bg-light py-3">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Decants</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="py-5">
+    <div class="container">
+      
+      <!-- Header -->
+      <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold mb-3">DECANTS Y MUESTRAS</h1>
+        <p class="text-muted lead">Elige tu tamaño (3ml, 5ml o 10ml) y prueba antes de invertir.</p>
+      </div>
+
+      <!-- Grid de Productos Decants -->
+      <div class="row g-4">
+        
+        <!-- Producto 1 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <!-- Usa tu imagen webp aquí -->
+              <img src="img/Valentino Uomo.webp" alt="Valentino">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">Valentino</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">Valentino Uomo Intense</h5>
+              <p class="text-muted small mb-3">Desde S/. 45</p>
+              <!-- Botón que abre el modal -->
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('valentino-uomo', 'Valentino Uomo Intense', 'Valentino', 45, 'img/Valentino Uomo.webp', 'Fragancia elegante y sofisticada para el hombre moderno. Notas de mandarina, iris y cuero.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <img src="img/JEAN PAUL GAULTIER LE MALE.webp" alt="JEAN PAUL GAULTIER">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">JEAN PAUL GAULTIER</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">JEAN PAUL GAULTIER LE MALE</h5>
+              <p class="text-muted small mb-3">Desde S/. 20</p>
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('JEAN PAUL GAULTIER LE MALE', 'JEAN PAUL GAULTIER LE MALE', 'JEAN PAUL GAULTIER', 20, 'img/JEAN PAUL GAULTIER LE MALE.webp', 'El clásico atemporal de la perfumería. Notas de aldehídos, jazmín y sándalo.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <img src="img/9pm.webp" alt="Dior">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">9pm</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">9pm</h5>
+              <p class="text-muted small mb-3">Desde S/. 60</p>
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('9pm', '9pm', '9pm', 60, 'img/9pm.webp', 'Frescura masculina radical. Notas de bergamota, pimienta y ambroxan.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <img src="img/khamrah dukhan.webp" alt="khamrah dukhan">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">Lataffa</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">khamrah dukhan</h5>
+              <p class="text-muted small mb-3">Desde S/. 75</p>
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('khamrah dukhan', 'khamrah dukhan', 'Lataffa', 75, 'img/khamrah dukhan.webp', 'Elegancia oscura y misteriosa. Notas de flor de naranja, especias y madera.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 5 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <img src="img/Vintage Radio.webp" alt="Vintage Radio">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">Vintage Radio</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">Vintage Radio</h5>
+              <p class="text-muted small mb-3">Desde S/. 55</p>
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('Vintage Radio', 'Vintage Radio', 'Vintage Radio', 55, 'img/Vintage Radio.webp', 'Floral moderno y vibrante. Notas de nardo, jazmín y Rangoon Creeper.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 6 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <img src="img/Asad Bourbon.webp" alt="Asad Bourbon">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">Asad Bourbon</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">Asad Bourbon</h5>
+              <p class="text-muted small mb-3">Desde S/. 65</p>
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('Asad Bourbon', 'Asad Bourbone', 'Asad Bourbon', 65, 'img/Asad Bourbon.webp', 'Elegancia parisina. Notas de lavanda, flor de azahar y vainilla.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 7 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <img src="img/Amethyst.webp" alt="Amethyst">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">Amethyst</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">Amethyst</h5>
+              <p class="text-muted small mb-3">Desde S/. 50</p>
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('Amethyst', 'Amethyst', 'Amethyst', 50, 'img/Amethyst.webp', 'El dios del amor griego. Notas de menta, manzana verde y tonka.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 8 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="decant-card h-100">
+            <div class="decant-img-wrapper">
+              <span class="size-badge">3ml - 10ml</span>
+              <img src="img/Shaheen Gold.webp" alt="Prada">
+            </div>
+            <div class="p-3 text-center">
+              <p class="text-muted small text-uppercase mb-1">Shaheen Gold</p>
+              <h5 class="mb-2" style="font-size: 0.95rem;">Shaheen Gold</h5>
+              <p class="text-muted small mb-3">Desde S/. 60</p>
+              <button class="btn btn-outline-dark w-100" 
+                      onclick="openProductModal('Shaheen Gold', 'Shaheen Gold', 'Shaheen Gold', 60, 'img/Shaheen Gold.webp', 'Una fragancia paradójica. Notas de neroli, ámbar y almizcle blanco.')">
+                VER PRODUCTO
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================
+       MODAL DE PRODUCTO (Ventana Emergente)
+       ========================================= -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        
+        <!-- Botón Cerrar -->
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+        
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <!-- Columna Imagen -->
+            <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-4">
+              <img id="modalImg" src="" class="img-fluid" style="max-height: 400px;" alt="Producto">
+            </div>
+            
+            <!-- Columna Info -->
+            <div class="col-md-7 p-5 d-flex flex-column justify-content-center">
+              <p class="text-muted text-uppercase small fw-bold mb-1" id="modalBrand">MARCA</p>
+              <h2 class="fw-bold mb-3" style="font-size: 1.5rem;" id="modalTitle">NOMBRE DEL PRODUCTO</h2>
+              
+              <p class="fs-4 fw-bold mb-4" id="modalPrice">S/. 0.00</p>
+              
+              <div class="mb-4">
+                <p class="small text-uppercase fw-bold mb-2">Tamaño</p>
+                <div class="size-selector">
+                  <button class="size-option" onclick="selectSize(3)">3ml</button>
+                  <button class="size-option active" onclick="selectSize(5)">5ml</button>
+                  <button class="size-option" onclick="selectSize(10)">10ml</button>
+                </div>
+              </div>
+              
+              <div class="mb-4">
+                <p class="small text-muted lh-base" id="modalDesc">Descripción del producto...</p>
+              </div>
+              
+              <div class="d-grid gap-2">
+                <button class="btn btn-modal-primary" onclick="addToCartFromModal()">
+                  AGREGAR AL CARRITO
+                </button>
+                <button class="btn btn-modal-secondary" onclick="buyNowFromModal()">
+                  COMPRAR AHORA
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       OFFCANVAS DEL CARRITO (Mismo de siempre)
+       ========================================= -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+        TU CARRITO (<span class="cart-count-text">0</span>)
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <div id="offcanvas-cart-items" class="flex-grow-1 overflow-auto p-3">
+        <div class="text-center py-5 text-muted">
+          <i class="bi bi-bag-x display-4 d-block mb-3"></i>
+          <p class="mb-0">Tu carrito está vacío</p>
+          <small>Agrega productos del catálogo</small>
+        </div>
+      </div>
+
+      <div class="border-top p-3 bg-light" id="offcanvas-cart-summary" style="display: none;">
+        <div class="mb-2">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Subtotal</span>
+            <span class="fw-bold" id="offcanvas-subtotal">S/. 0.00</span>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Envío</span>
+            <span class="text-success fw-bold" id="offcanvas-shipping">GRATIS</span>
+          </div>
+          <small class="text-muted d-block mb-3" id="offcanvas-shipping-msg">
+            ¡Envío gratis en compras mayores a S/. 350!
+          </small>
+        </div>
+        
+        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+          <span class="fw-bold fs-5">Total</span>
+          <span class="fw-bold fs-5 text-danger" id="offcanvas-total">S/. 0.00</span>
+        </div>
+        
+        <button class="btn btn-dark w-100 mb-2 py-3 fw-bold" onclick="proceedToCheckout()">
+          <i class="bi bi-lock me-2"></i>PROCEDER AL PAGO
+        </button>
+        
+        <a href="carrito.html" class="text-center d-block text-decoration-none small text-muted">
+          Ver carrito completo →
+        </a>
+      </div>
+    </div>
+  </div>
+
+<!-- =========================================
+     FOOTER ELEGANTE - MEDINA FRAGRANCES
+     ========================================= -->
+<style>
+  /* Estilos específicos para este Footer de Lujo */
+  .luxury-footer {
+    background: linear-gradient(180deg, #0a0a0a 0%, #141414 100%);
+    color: #ffffff;
+    padding-top: 60px;
+    font-family: 'Montserrat', sans-serif;
+    border-top: 3px solid #c5a059; /* Línea dorada superior */
+  }
+  .luxury-footer h5 {
+    color: #c5a059; /* Dorado */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .luxury-footer h6 {
+    color: #ffffff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-weight: 600;
+  }
+  .luxury-footer p {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .luxury-footer a {
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+  }
+  .luxury-footer a:hover {
+    color: #c5a059; /* Hover dorado */
+    padding-left: 5px; /* Efecto de movimiento */
+  }
+  .luxury-footer ul {
+    list-style: none;
+    padding: 0;
+  }
+  .luxury-footer ul li {
+    margin-bottom: 12px;
+  }
+  /* Redes Sociales */
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    margin-right: 10px;
+    color: #ffffff !important;
+    font-size: 1.1rem;
+  }
+  .social-icons a:hover {
+    background-color: #c5a059;
+    border-color: #c5a059;
+    padding-left: 0; /* Resetear movimiento para iconos */
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+  }
+  /* Formulario Newsletter */
+  .newsletter-input {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 12px;
+    border-radius: 4px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .newsletter-input:focus {
+    border-color: #c5a059;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .btn-subscribe {
+    background-color: #c5a059;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: 100%;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .btn-subscribe:hover {
+    background-color: #e0b868;
+    transform: translateY(-2px);
+  }
+  /* Copyright */
+  .copyright-bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 40px;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    color: #666;
+  }
+</style>
+
+<footer class="luxury-footer">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Columna 1: Marca y Descripción -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h5>MEDINA FRAGRANCES</h5>
+        <p>Curaduría exclusiva de perfumería original. Descubre el aroma perfecto que define tu esencia. Calidad y autenticidad garantizada en cada gota.</p>
+        <div class="social-icons mt-4">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Enlaces Rápidos -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Explorar</h6>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="decants.html">Decants</a></li>
+          <li><a href="marcas.html">Marcas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Ayuda y Legal -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Ayuda</h6>
+        <ul>
+          <li><a href="contacto.html">Soporte</a></li>
+          <li><a href="privacidad.html">Política de Privacidad</a></li>
+          <li><a href="terminos.html">Términos y Condiciones</a></li>
+          <li><a href="#">Envíos y Devoluciones</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Newsletter y Pagos -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h6>Newsletter</h6>
+        <p class="mb-3">Suscríbete para recibir ofertas exclusivas y novedades.</p>
+        <form>
+          <input type="email" class="newsletter-input" placeholder="Tu correo electrónico">
+          <button type="submit" class="btn-subscribe">Suscribirse</button>
+        </form>
+        
+        <div class="mt-4">
+          <h6 style="margin-bottom: 15px;">Pagos Seguros</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark p-2">Visa</span>
+            <span class="badge bg-light text-dark p-2">Mastercard</span>
+            <span class="badge bg-light text-dark p-2">Yape</span>
+            <span class="badge bg-light text-dark p-2">Plin</span>
+            <span class="badge bg-light text-dark p-2">BCP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de Copyright -->
+    <div class="row copyright-bar align-items-center">
+      <div class="col-md-6 text-center text-md-start">
+        &copy; 2026 Medina Fragrances. Todos los derechos reservados.
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <i class="bi bi-shield-lock-fill me-1"></i> Compra 100% Segura y Encriptada
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main/main.js"></script>
+
+  <!-- Script para el Modal de Decants -->
+  <script>
+    // Variables globales para el modal
+    let currentProduct = {};
+    let selectedSize = 5; // Default 5ml
+    let currentBasePrice = 0;
+
+    // Factores de precio según tamaño
+    // 3ml = ~60% del precio base, 5ml = Precio base, 10ml = ~180% del precio base
+    const sizeMultipliers = {
+      3: 0.65,
+      5: 1.0,
+      10: 1.9
+    };
+
+    // Función para abrir el modal con datos dinámicos
+    function openProductModal(id, title, brand, price, image, desc) {
+      currentProduct = { id, title, brand, image, desc };
+      currentBasePrice = price;
+      selectedSize = 5; // Resetear a 5ml al abrir
+
+      // Actualizar DOM del Modal
+      document.getElementById('modalTitle').textContent = title.toUpperCase() + " - " + brand.toUpperCase();
+      document.getElementById('modalBrand').textContent = brand;
+      document.getElementById('modalImg').src = image;
+      document.getElementById('modalDesc').textContent = desc;
+      
+      // Resetear botones de tamaño visualmente
+      document.querySelectorAll('.size-option').forEach(btn => btn.classList.remove('active'));
+      document.querySelector('.size-option:nth-child(2)').classList.add('active'); // Seleccionar 5ml visualmente
+
+      updateModalPrice();
+
+      // Mostrar Modal usando Bootstrap
+      const modal = new bootstrap.Modal(document.getElementById('productModal'));
+      modal.show();
+    }
+
+    // Función para seleccionar tamaño
+    function selectSize(size) {
+      selectedSize = size;
+      
+      // Actualizar estilo visual de botones
+      document.querySelectorAll('.size-option').forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.textContent.trim() === size + 'ml') {
+          btn.classList.add('active');
+        }
+      });
+
+      updateModalPrice();
+    }
+
+    // Calcular y mostrar precio
+    function updateModalPrice() {
+      const finalPrice = (currentBasePrice * sizeMultipliers[selectedSize]).toFixed(2);
+      document.getElementById('modalPrice').textContent = `S/. ${finalPrice}`;
+    }
+
+    // Agregar al carrito desde el modal
+    function addToCartFromModal() {
+      const finalPrice = currentBasePrice * sizeMultipliers[selectedSize];
+      const productName = `${currentProduct.title} (${selectedSize}ml)`;
+      
+      const item = {
+        id: `${currentProduct.id}-${selectedSize}`, // ID único por tamaño
+        name: productName,
+        price: finalPrice,
+        image: currentProduct.image,
+        description: `Decant de ${selectedSize}ml`
+      };
+
+      // Llamar a la función global de tu main.js
+      if (typeof addToCart === 'function') {
+        addToCart(item);
+      } else {
+        alert('Error: Sistema de carrito no cargado.');
+      }
+
+      // Cerrar modal
+      const modalEl = document.getElementById('productModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      modal.hide();
+    }
+
+    // Comprar ahora (Lleva directo al checkout si hay login)
+    function buyNowFromModal() {
+      addToCartFromModal();
+      setTimeout(() => {
+        if (typeof proceedToCheckout === 'function') {
+          proceedToCheckout();
+        }
+      }, 500);
+    }
+  </script>
+</body>
+</html>

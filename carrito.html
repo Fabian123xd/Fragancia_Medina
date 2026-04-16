@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Medina Fragrances</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/Styles.css">
+</head>
+<body>
+  <!-- OFFCANVAS DEL CARRITO (Panel Lateral Deslizante) -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+      TU CARRITO (<span class="cart-count-text">0</span>)
+    </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  
+  <div class="offcanvas-body d-flex flex-column p-0">
+    
+    <!-- Área de Productos (Scrollable) -->
+    <div id="offcanvas-cart-items" class="flex-grow-1 overflow-auto p-3">
+      <!-- El JavaScript llenará esto dinámicamente -->
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-bag-x display-4 d-block mb-3"></i>
+        <p class="mb-0">Tu carrito está vacío</p>
+        <small>Agrega productos del catálogo</small>
+      </div>
+    </div>
+
+    <!-- Resumen del Pedido (Footer Fijo) -->
+    <div class="border-top p-3 bg-light" id="offcanvas-cart-summary" style="display: none;">
+      <div class="mb-2">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-muted">Subtotal</span>
+          <span class="fw-bold" id="offcanvas-subtotal">S/. 0.00</span>
+        </div>
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-muted">Envío</span>
+          <span class="text-success fw-bold" id="offcanvas-shipping">GRATIS</span>
+        </div>
+        <small class="text-muted d-block mb-3" id="offcanvas-shipping-msg">
+          ¡Envío gratis en compras mayores a S/. 350!
+        </small>
+      </div>
+      
+      <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+        <span class="fw-bold fs-5">Total</span>
+        <span class="fw-bold fs-5 text-danger" id="offcanvas-total">S/. 0.00</span>
+      </div>
+      
+      <button class="btn btn-dark w-100 mb-2 py-3 fw-bold" onclick="proceedToCheckout()">
+        <i class="bi bi-lock me-2"></i>PROCEDER AL PAGO
+      </button>
+      
+      <a href="carrito.html" class="text-center d-block text-decoration-none small text-muted">
+        Ver carrito completo →
+      </a>
+    </div>
+
+  </div>
+</div>
+  <div class="top-bar text-center py-2">
+    <small>ENVÍO GRATIS EN PEDIDOS MAYORES A $99 - LIMA</small>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="brand-name">MEDINA FRAGRANCES</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogo.html">CATÁLOGO</a></li>
+          <li class="nav-item"><a class="nav-link" href="marcas.html">MARCAS</a></li>
+          <li class="nav-item"><a class="nav-link" href="decants.html">DECANTS</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">CONTACTO</a></li>
+        </ul>
+      </div>
+      <div class="navbar-nav flex-row gap-3">
+        <a class="nav-link" href="#"><i class="bi bi-person"></i></a>
+        <a class="nav-link" href="#"><i class="bi bi-search"></i></a>
+        <a class="nav-link position-relative" href="carrito.html">
+          <i class="bi bi-bag"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">2</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="bg-light py-3">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active">Carrito</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">TU CARRITO</h2>
+      <div class="row g-5">
+        <!-- Lista de Productos -->
+        <div class="col-lg-8">
+          <div class="cart-item card border-0 shadow-sm mb-3">
+            <div class="row g-0 align-items-center">
+              <div class="col-md-2 p-3">
+                <img src="img/Valentino.jpeg" class="img-fluid" alt="Valentino">
+              </div>
+              <div class="col-md-6 p-3">
+                <h5 class="mb-1">Valentino</h5>
+                <p class="text-muted mb-0 small">Fragancia elegante</p>
+              </div>
+              <div class="col-md-2 text-center p-3">
+                <span class="fw-bold">S/. 450</span>
+              </div>
+              <div class="col-md-2 text-center p-3">
+                <button class="btn btn-link text-danger p-0 text-decoration-none"><i class="bi bi-trash3"></i> Eliminar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-item card border-0 shadow-sm mb-3">
+            <div class="row g-0 align-items-center">
+              <div class="col-md-2 p-3">
+                <img src="img/Perfume 2.jpeg" class="img-fluid" alt="Aroma Premium">
+              </div>
+              <div class="col-md-6 p-3">
+                <h5 class="mb-1">Aroma Premium</h5>
+                <p class="text-muted mb-0 small">Intensidad y elegancia</p>
+              </div>
+              <div class="col-md-2 text-center p-3">
+                <span class="fw-bold">S/. 420</span>
+              </div>
+              <div class="col-md-2 text-center p-3">
+                <button class="btn btn-link text-danger p-0 text-decoration-none"><i class="bi bi-trash3"></i> Eliminar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm p-4">
+            <h4 class="mb-4">Resumen del Pedido</h4>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span>
+              <span>S/. 870</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Envío</span>
+              <span>S/. 20</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between mb-4">
+              <span class="fw-bold fs-5">Total</span>
+              <span class="fw-bold fs-5 text-danger">S/. 890</span>
+            </div>
+            <button class="btn btn-dark w-100 mb-3">PROCEDER AL PAGO</button>
+            <a href="catalogo.html" class="text-center d-block text-decoration-none text-muted small">← Continuar Comprando</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- =========================================
+     FOOTER ELEGANTE - MEDINA FRAGRANCES
+     ========================================= -->
+<style>
+  /* Estilos específicos para este Footer */
+  .luxury-footer {
+    background: linear-gradient(180deg, #0a0a0a 0%, #141414 100%);
+    color: #ffffff;
+    padding-top: 60px;
+    font-family: 'Montserrat', sans-serif;
+    border-top: 3px solid #c5a059; /* Línea dorada superior */
+  }
+  .luxury-footer h5 {
+    color: #c5a059; /* Dorado */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .luxury-footer h6 {
+    color: #ffffff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-weight: 600;
+  }
+  .luxury-footer p {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .luxury-footer a {
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+  }
+  .luxury-footer a:hover {
+    color: #c5a059; /* Hover dorado */
+    padding-left: 5px; /* Efecto de movimiento */
+  }
+  .luxury-footer ul {
+    list-style: none;
+    padding: 0;
+  }
+  .luxury-footer ul li {
+    margin-bottom: 12px;
+  }
+  /* Redes Sociales */
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    margin-right: 10px;
+    color: #ffffff !important;
+    font-size: 1.1rem;
+  }
+  .social-icons a:hover {
+    background-color: #c5a059;
+    border-color: #c5a059;
+    padding-left: 0; /* Resetear movimiento para iconos */
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+  }
+  /* Formulario Newsletter */
+  .newsletter-input {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 12px;
+    border-radius: 4px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .newsletter-input:focus {
+    border-color: #c5a059;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .btn-subscribe {
+    background-color: #c5a059;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: 100%;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .btn-subscribe:hover {
+    background-color: #e0b868;
+    transform: translateY(-2px);
+  }
+  /* Copyright */
+  .copyright-bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 40px;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    color: #666;
+  }
+</style>
+
+<footer class="luxury-footer">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Columna 1: Marca y Descripción -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h5>MEDINA FRAGRANCES</h5>
+        <p>Curaduría exclusiva de perfumería original. Descubre el aroma perfecto que define tu esencia. Calidad y autenticidad garantizada en cada gota.</p>
+        <div class="social-icons mt-4">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Enlaces Rápidos -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Explorar</h6>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="decants.html">Decants</a></li>
+          <li><a href="marcas.html">Marcas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Ayuda y Legal -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Ayuda</h6>
+        <ul>
+          <li><a href="contacto.html">Soporte</a></li>
+          <li><a href="privacidad.html">Política de Privacidad</a></li>
+          <li><a href="terminos.html">Términos y Condiciones</a></li>
+          <li><a href="#">Envíos y Devoluciones</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Newsletter y Pagos -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h6>Newsletter</h6>
+        <p class="mb-3">Suscríbete para recibir ofertas exclusivas y novedades.</p>
+        <form>
+          <input type="email" class="newsletter-input" placeholder="Tu correo electrónico">
+          <button type="submit" class="btn-subscribe">Suscribirse</button>
+        </form>
+        
+        <div class="mt-4">
+          <h6 style="margin-bottom: 15px;">Pagos Seguros</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark p-2">Visa</span>
+            <span class="badge bg-light text-dark p-2">Mastercard</span>
+            <span class="badge bg-light text-dark p-2">Yape</span>
+            <span class="badge bg-light text-dark p-2">Plin</span>
+            <span class="badge bg-light text-dark p-2">BCP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de Copyright -->
+    <div class="row copyright-bar align-items-center">
+      <div class="col-md-6 text-center text-md-start">
+        &copy; 2026 Medina Fragrances. Todos los derechos reservados.
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <i class="bi bi-shield-lock-fill me-1"></i> Compra 100% Segura y Encriptada
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main/main.js"></script>
+</body>
+</html>

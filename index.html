@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medina Fragrances - Inicio</title>
+    <meta name="description" content="Curaduría exclusiva de perfumería original. Descubre fragancias premium, decants y las mejores marcas en Medina Fragrances.">
+    <meta name="keywords" content="perfumes, fragancias, decants, marcas premium, Medina Fragrances">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.8 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- Tu CSS Personalizado -->
+    <link rel="stylesheet" href="css/Styles.css">
+    
+    <style>
+        /* =========================================
+           SECCIÓN HERO MEJORADA
+           ========================================= */
+        .hero-section {
+            position: relative;
+            min-height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('img/Portada-2.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .hero-buttons {
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .btn-hero-primary {
+            background: var(--color-white);
+            color: var(--color-black);
+            border: 2px solid var(--color-white);
+            padding: 1rem 2.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hero-primary:hover {
+            background: transparent;
+            color: var(--color-white);
+            transform: translateY(-3px);
+        }
+        
+        .btn-hero-secondary {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-white);
+            padding: 1rem 2.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hero-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-black);
+            transform: translateY(-3px);
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator a {
+            color: var(--color-white);
+            font-size: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        
+        .scroll-indicator a:hover {
+            opacity: 1;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* =========================================
+           CATEGORÍAS VISUALES
+           ========================================= */
+        .category-visual {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+            cursor: pointer;
+        }
+        
+        .category-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .category-visual:hover img {
+            transform: scale(1.1);
+        }
+        
+        .category-visual .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .category-visual:hover .overlay {
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .category-visual .category-text {
+            color: var(--color-white);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .category-visual:hover .category-text {
+            transform: translateY(-5px);
+        }
+        
+        .category-visual h3 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-visual p {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        /* =========================================
+           SECCIÓN NOTICIAS / BLOG
+           ========================================= */
+        .news-section {
+            background-color: var(--color-white);
+            padding: 5rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header .section-title {
+            font-family: var(--font-secondary);
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header .section-divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--color-red);
+            margin: 0 auto;
+        }
+        
+        .news-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .news-card .news-image {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .news-card .news-body {
+            padding: 1.5rem 0;
+        }
+        
+        .news-card .news-category {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-red);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .news-card h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+        
+        .news-card p {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .news-card .read-more {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-dark);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-dark);
+            padding-bottom: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .news-card .read-more:hover {
+            color: var(--color-red);
+            border-color: var(--color-red);
+        }
+        
+        /* =========================================
+           BANNER PROMOCIONAL
+           ========================================= */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--color-black) 0%, #1a1a1a 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .promo-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .promo-content h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        
+        .promo-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+        
+        .btn-promo {
+            background: var(--color-red);
+            color: var(--color-white);
+            border: 2px solid var(--color-red);
+            padding: 1rem 2.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-promo:hover {
+            background: transparent;
+            color: var(--color-white);
+            border-color: var(--color-white);
+        }
+        
+        /* =========================================
+           NEWSLETTER
+           ========================================= */
+        .newsletter-section {
+            background-color: var(--color-gray-light);
+            padding: 4rem 0;
+        }
+        
+        .newsletter-form .form-control {
+            border: 1px solid var(--color-border);
+            border-radius: 0;
+            padding: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .newsletter-form .form-control:focus {
+            border-color: var(--color-dark);
+            box-shadow: none;
+        }
+        
+        .newsletter-form .btn-subscribe {
+            background: var(--color-black);
+            color: var(--color-white);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form .btn-subscribe:hover {
+            background: var(--color-red);
+        }
+        
+        /* =========================================
+           TESTIMONIOS
+           ========================================= */
+        .testimonial-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .testimonial-card .stars {
+            color: var(--color-red);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--color-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .testimonial-card .author {
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .testimonial-card .location {
+            font-size: 0.8rem;
+            color: var(--color-gray);
+        }
+        
+        /* =========================================
+           CARACTERÍSTICAS
+           ========================================= */
+        .feature-box {
+            text-align: center;
+            padding: 2rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-box i {
+            font-size: 2rem;
+            color: var(--color-red);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-box h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-box p {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+        }
+    </style>
+</head>
+<body id="top">
+
+  <!-- Top Bar -->
+  <div class="top-bar text-center py-2">
+    <small>ENVÍO GRATIS EN PEDIDOS MAYORES A S/. 350 - LIMA | 100% AUTÉNTICO</small>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-name">MEDINA FRAGRANCES</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index.html">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogo.html">CATÁLOGO</a></li>
+          <li class="nav-item"><a class="nav-link" href="marcas.html">MARCAS</a></li>
+          <li class="nav-item"><a class="nav-link" href="decants.html">DECANTS</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">CONTACTO</a></li>
+        </ul>
+      </div>
+      <div class="navbar-nav flex-row gap-3 align-items-center">
+        <div class="user-menu">
+          <a class="nav-link" href="#" onclick="showLoginModal()"><i class="bi bi-person"></i></a>
+        </div>
+        <a class="nav-link" href="#"><i class="bi bi-search"></i></a>
+        <a class="nav-link position-relative" href="#" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+          <i class="bi bi-bag"></i>
+          <span class="cart-counter position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem; display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================
+       HERO SECTION
+       ========================================= -->
+  <section class="hero-section text-center text-white">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">Colección 2026</span>
+        <h1 class="hero-title">MEDINA FRAGRANCES<br><span style="font-weight: 300; font-style: italic;">Exclusive Collection</span></h1>
+        <p class="hero-subtitle">Descubre nuestra curaduría exclusiva de perfumería original. Prueba antes de comprar y encuentra el aroma perfecto para ti.</p>
+        <div class="hero-buttons d-flex flex-column flex-sm-row gap-3 justify-content-center">
+          <a href="catalogo.html" class="btn btn-hero-primary">EXPLORAR CATÁLOGO</a>
+          <a href="decants.html" class="btn btn-hero-secondary">PROBAR DECANTS</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <a href="#features"><i class="bi bi-chevron-double-down"></i></a>
+    </div>
+  </section>
+
+  <!-- =========================================
+       CARACTERÍSTICAS / FEATURES
+       ========================================= -->
+  <section class="py-5 border-bottom" id="features">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <i class="bi bi-shield-check"></i>
+            <h5>100% Auténtico</h5>
+            <p>Garantía de perfumes originales con certificado</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <i class="bi bi-truck"></i>
+            <h5>Envío Rápido</h5>
+            <p>Entrega en 24-48 horas en Lima</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <i class="bi bi-eyedropper"></i>
+            <h5>Muestras Gratis</h5>
+            <p>Prueba antes de decidir tu fragancia</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <i class="bi bi-headset"></i>
+            <h5>Soporte 24/7</h5>
+            <p>Atención personalizada vía WhatsApp</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- =========================================
+     CATEGORÍAS VISUALES 
+     ========================================= -->
+<section class="categories-section py-5">
+  <div class="container-fluid px-0">
+    <div class="row g-0">
+      
+      <!-- Categoría 1: Para Él -->
+      <div class="col-lg-4 col-md-12">
+        <div class="category-panel">
+          <div class="category-image">
+            <!-- CAMBIAR IMAGEN: Coloca tu imagen aquí -->
+            <img src="img/Perfumes-1.jpg" alt="Para Él">
+          </div>
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <h3 class="category-title">PARA ÉL</h3>
+            <p class="category-subtitle">Fragancias masculinas premium</p>
+            <a href="catalogo.html" class="category-btn">VER COLECCIÓN</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoría 2: Para Ella -->
+      <div class="col-lg-4 col-md-12">
+        <div class="category-panel">
+          <div class="category-image">
+            <!-- CAMBIAR IMAGEN: Coloca tu imagen aquí -->
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=800&q=80" alt="Para Ella">
+          </div>
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <h3 class="category-title">PARA ELLA</h3>
+            <p class="category-subtitle">Aromas femeninos exclusivos</p>
+            <a href="catalogo.html" class="category-btn">VER COLECCIÓN</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoría 3: Unisex -->
+      <div class="col-lg-4 col-md-12">
+        <div class="category-panel">
+          <div class="category-image">
+            <!-- CAMBIAR IMAGEN: Coloca tu imagen aquí -->
+            <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=800&q=80" alt="Unisex">
+          </div>
+          <div class="category-overlay"></div>
+          <div class="category-content">
+            <h3 class="category-title">UNISEX</h3>
+            <p class="category-subtitle">Fragancias para todos</p>
+            <a href="catalogo.html" class="category-btn">VER COLECCIÓN</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Estilos CSS para esta sección -->
+<style>
+  .categories-section {
+    padding: 0 !important;
+  }
+  
+  .category-panel {
+    position: relative;
+    height: 450px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  
+  .category-image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .category-panel:hover .category-image img {
+    transform: scale(1.1);
+  }
+  
+  .category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.5) 50%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+    transition: background 0.5s ease;
+    z-index: 1;
+  }
+  
+  .category-panel:hover .category-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+  }
+  
+  .category-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .category-title {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s ease;
+  }
+  
+  .category-panel:hover .category-title {
+    transform: translateY(-10px);
+  }
+  
+  .category-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s ease 0.1s;
+  }
+  
+  .category-panel:hover .category-subtitle {
+    transform: translateY(-8px);
+    opacity: 0.9;
+  }
+  
+  .category-btn {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .category-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    transition: left 0.4s ease;
+    z-index: -1;
+  }
+  
+  .category-btn:hover {
+    color: #000000;
+    border-color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .category-btn:hover::before {
+    left: 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 991px) {
+    .category-panel {
+      height: 400px;
+    }
+    
+    .category-title {
+      font-size: 2rem;
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .category-panel {
+      height: 350px;
+    }
+    
+    .category-title {
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+    }
+    
+    .category-subtitle {
+      font-size: 0.9rem;
+    }
+    
+    .category-btn {
+      padding: 0.7rem 2rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>
+
+  <!-- =========================================
+       PRODUCTOS DESTACADOS
+       ========================================= -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">MÁS VENDIDOS</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted mt-3">Las fragancias favoritas de nuestros clientes</p>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Producto 1 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card" 
+               data-id="1" 
+               data-name="Valentino Uomo Intense" 
+               data-price="450" 
+               data-image="img/Valentino Uomo.webp"
+               data-description="Fragancia elegante y sofisticada">
+            <div class="position-relative">
+              <span class="badge-sale">ON SALE 15%</span>
+              <img src="img/Valentino Uomo.webp" class="img-fluid" alt="Valentino">
+            </div>
+            <div class="product-info mt-3">
+              <p class="brand-name-small text-muted text-uppercase mb-1">Valentino</p>
+              <h5 class="product-name mb-2">Valentino Uomo Intense</h5>
+              <div class="mb-2">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <span class="text-muted small ms-1">(5.0)</span>
+              </div>
+              <div class="price">
+                <span class="current-price text-danger fw-bold">S/. 382.50</span>
+                <span class="original-price text-muted text-decoration-line-through small ms-2">S/. 450</span>
+              </div>
+              <button class="btn btn-outline-dark w-100 mt-3 btn-add-to-cart">AÑADIR AL CARRITO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card" 
+               data-id="2" 
+               data-name="Aroma Premium Collection" 
+               data-price="420" 
+               data-image="img/CAROLINA HERRERA GOOD GIRL.webp"
+               data-description="Intensidad y elegancia">
+            <div class="position-relative">
+              <span class="badge-sale">ON SALE 10%</span>
+              <img src="img/CAROLINA HERRERA GOOD GIRL.webp" class="img-fluid" alt="Aroma Premium">
+            </div>
+            <div class="product-info mt-3">
+              <p class="brand-name-small text-muted text-uppercase mb-1">Premium</p>
+              <h5 class="product-name mb-2">Aroma Premium Collection</h5>
+              <div class="price">
+                <span class="current-price text-danger fw-bold">S/. 378</span>
+                <span class="original-price text-muted text-decoration-line-through small ms-2">S/. 420</span>
+              </div>
+              <button class="btn btn-outline-dark w-100 mt-3 btn-add-to-cart">AÑADIR AL CARRITO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card" 
+               data-id="3" 
+               data-name="9PM Night" 
+               data-price="380" 
+               data-image="img/JEAN PAUL GAULTIER LE MALE.webp"
+               data-description="Frescura nocturna">
+            <div class="position-relative">
+              <img src="img/JEAN PAUL GAULTIER LE MALE.webp" class="img-fluid" alt="9pm Night">
+            </div>
+            <div class="product-info mt-3">
+              <p class="brand-name-small text-muted text-uppercase mb-1">Azzaro</p>
+              <h5 class="product-name mb-2">9PM Night</h5>
+              <div class="price">
+                <span class="current-price fw-bold">S/. 380</span>
+              </div>
+              <button class="btn btn-outline-dark w-100 mt-3 btn-add-to-cart">AÑADIR AL CARRITO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card" 
+               data-id="4" 
+               data-name="Mystic Essence" 
+               data-price="400" 
+               data-image="img/Xerjoff Erba Pura.webp"
+               data-description="Aroma místico">
+            <div class="position-relative">
+              <span class="badge-new">NEW</span>
+              <img src="img/Xerjoff Erba Pura.webp" class="img-fluid" alt="Mystic Essence">
+            </div>
+            <div class="product-info mt-3">
+              <p class="brand-name-small text-muted text-uppercase mb-1">Exclusive</p>
+              <h5 class="product-name mb-2">Mystic Essence</h5>
+              <div class="price">
+                <span class="current-price fw-bold">S/. 400</span>
+              </div>
+              <button class="btn btn-outline-dark w-100 mt-3 btn-add-to-cart">AÑADIR AL CARRITO</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-5">
+        <a href="catalogo.html" class="btn btn-outline-dark">VER TODO EL CATÁLOGO</a>
+      </div>
+    </div>
+  </section>
+
+<!-- =========================================
+     BANNER PROMOCIONAL DECANTS 
+     ========================================= -->
+<section class="decants-promo-section">
+  <div class="container-fluid px-0">
+    <div class="row g-0 align-items-center">
+      
+      <!-- Columna de Imagen -->
+      <div class="col-lg-6 p-0">
+        <div class="promo-image-wrapper">
+          <img src="img/Decants - 1.webp" alt="Decants de Perfumes" class="promo-image">
+          <div class="promo-image-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Columna de Contenido -->
+      <div class="col-lg-6">
+        <div class="promo-content-wrapper">
+          <div class="promo-badge">
+            <i class="bi bi-droplet-fill me-2"></i>PRUEBA ANTES DE COMPRAR
+          </div>
+          <h2 class="promo-title">DECANTS DESDE <span class="text-gold">S/. 15</span></h2>
+          <p class="promo-text">
+            ¿No estás seguro de qué fragancia elegir? Prueba primero con nuestros decants y encuentra tu aroma perfecto antes de invertir en el frasco completo.
+          </p>
+          <ul class="promo-features">
+            <li><i class="bi bi-check-circle-fill me-2"></i>Muestras desde 2ml</li>
+            <li><i class="bi bi-check-circle-fill me-2"></i>Decants de 5ml y 10ml</li>
+            <li><i class="bi bi-check-circle-fill me-2"></i>100% perfumes originales</li>
+            <li><i class="bi bi-check-circle-fill me-2"></i>Atomizadores premium</li>
+          </ul>
+          <div class="promo-actions">
+            <a href="decants.html" class="btn btn-promo-primary">
+              EXPLORAR DECANTS <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="catalogo.html" class="btn btn-promo-secondary">
+              VER CATÁLOGO COMPLETO
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Estilos CSS para esta sección -->
+<style>
+  .decants-promo-section {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promo-image-wrapper {
+    position: relative;
+    height: 100%;
+    min-height: 500px;
+    overflow: hidden;
+  }
+
+  .promo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .promo-image-wrapper:hover .promo-image {
+    transform: scale(1.05);
+  }
+
+  .promo-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
+  }
+
+  .promo-content-wrapper {
+    padding: 80px 60px;
+    position: relative;
+  }
+
+  .promo-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #c5a059 0%, #e0b868 100%);
+    color: #000;
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 20px rgba(197, 160, 89, 0.3);
+  }
+
+  .promo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+
+  .text-gold {
+    color: #c5a059;
+    position: relative;
+  }
+
+  .text-gold::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: rgba(197, 160, 89, 0.2);
+    z-index: -1;
+  }
+
+  .promo-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 500px;
+  }
+
+  .promo-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem 0;
+  }
+
+  .promo-features li {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .promo-features i {
+    color: #c5a059;
+    font-size: 1rem;
+  }
+
+  .promo-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-promo-primary {
+    background: linear-gradient(135deg, #c5a059 0%, #e0b868 100%);
+    color: #000;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .btn-promo-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4);
+    color: #000;
+  }
+
+  .btn-promo-secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 1rem 2.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .btn-promo-secondary:hover {
+    border-color: #c5a059;
+    color: #c5a059;
+    transform: translateY(-3px);
+  }
+
+  /* Responsive */
+  @media (max-width: 991px) {
+    .promo-content-wrapper {
+      padding: 60px 40px;
+    }
+    
+    .promo-title {
+      font-size: 2.5rem;
+    }
+    
+    .promo-image-wrapper {
+      min-height: 350px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .promo-content-wrapper {
+      padding: 40px 25px;
+    }
+    
+    .promo-title {
+      font-size: 2rem;
+    }
+    
+    .promo-actions {
+      flex-direction: column;
+    }
+    
+    .btn-promo-primary,
+    .btn-promo-secondary {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+  <!-- =========================================
+       FRAGRANCE NEWS / BLOG
+       ========================================= -->
+  <section class="news-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">FRAGRANCE NEWS</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted mt-3">Tendencias, guías y novedades del mundo de la perfumería</p>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Artículo 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="news-card">
+            <div class="news-image">
+              <img src="img/NOTICIA 1.webp" alt="Lumière d'Issey">
+            </div>
+            <div class="news-body">
+              <p class="news-category">Tendencias</p>
+              <h5>Lumière d'Issey: el arte de capturar lo intangible</h5>
+              <p>Un homenaje olfativo a la luz, la esperanza y el optimismo; así es la nueva fragancia de Issey Miyake Parfums.</p>
+              <a href="#" class="read-more">Leer Más</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artículo 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="news-card">
+            <div class="news-image">
+              <img src="img/NOTICIA 2.webp" alt="Valentino Beauty">
+            </div>
+            <div class="news-body">
+              <p class="news-category">Guías</p>
+              <h5>Valentino Beauty presenta 'Born in Roma Purple Melancholia'</h5>
+              <p>La firma ofrece una activación urbana que invita a indagar en nuestros recuerdos y descubrir sus nuevas creaciones olfativas.</p>
+              <a href="#" class="read-more">Leer Más</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artículo 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="news-card">
+            <div class="news-image">
+              <img src="img/NOTICIA 3.webp" alt="Ralph Lauren">
+            </div>
+            <div class="news-body">
+              <p class="news-category">Novedades</p>
+              <h5>Ralph Lauren Fragrances en el Mercado de las Flores</h5>
+              <p>Los visitantes pudieron descubrir una cuidada selección de sus perfumes más emblemáticos: Polo Blue, Polo Red y Polo 67.</p>
+              <a href="#" class="read-more">Leer Más</a>
+            </div>
+          </div>
+        </div>
+      </div> <!-- Cierra .row.g-4 -->
+    </div> <!-- Cierra .container -->
+  </section> <!-- Cierra .news-section -->
+
+  <!-- =========================================
+       TESTIMONIOS
+       ========================================= -->
+  <section class="py-5 border-top">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">LO QUE DICEN NUESTROS CLIENTES</h2>
+        <div class="section-divider"></div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p>"Excelente servicio y los perfumes son 100% originales. Compré Valentino y llegó en perfectas condiciones."</p>
+            <p class="author">MARÍA GARCÍA</p>
+            <p class="location">Miraflores, Lima</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p>"Los decants son una genialidad. Pude probar 5 fragancias antes de comprar la que más me gustó. ¡100% recomendado!"</p>
+            <p class="author">CARLOS MENDOZA</p>
+            <p class="location">San Isidro, Lima</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-half"></i>
+            </div>
+            <p>"Envío rapidísimo y el empaque es premium. Se nota que cuidan cada detalle. Ya es mi tienda de confianza."</p>
+            <p class="author">ANA RODRÍGUEZ</p>
+            <p class="location">Surco, Lima</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- =========================================
+     FOOTER ELEGANTE - MEDINA FRAGRANCES
+     ========================================= -->
+<style>
+  /* Estilos específicos para este Footer*/
+  .luxury-footer {
+    background: linear-gradient(180deg, #0a0a0a 0%, #141414 100%);
+    color: #ffffff;
+    padding-top: 60px;
+    font-family: 'Montserrat', sans-serif;
+    border-top: 3px solid #c5a059; /* Línea dorada superior */
+  }
+  .luxury-footer h5 {
+    color: #c5a059; /* Dorado */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .luxury-footer h6 {
+    color: #ffffff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-weight: 600;
+  }
+  .luxury-footer p {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .luxury-footer a {
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+  }
+  .luxury-footer a:hover {
+    color: #c5a059; /* Hover dorado */
+    padding-left: 5px; /* Efecto de movimiento */
+  }
+  .luxury-footer ul {
+    list-style: none;
+    padding: 0;
+  }
+  .luxury-footer ul li {
+    margin-bottom: 12px;
+  }
+  /* Redes Sociales */
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    margin-right: 10px;
+    color: #ffffff !important;
+    font-size: 1.1rem;
+  }
+  .social-icons a:hover {
+    background-color: #c5a059;
+    border-color: #c5a059;
+    padding-left: 0; /* Resetear movimiento para iconos */
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+  }
+  /* Formulario Newsletter */
+  .newsletter-input {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 12px;
+    border-radius: 4px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .newsletter-input:focus {
+    border-color: #c5a059;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .btn-subscribe {
+    background-color: #c5a059;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: 100%;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .btn-subscribe:hover {
+    background-color: #e0b868;
+    transform: translateY(-2px);
+  }
+  /* Copyright */
+  .copyright-bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 40px;
+    padding: 20px 0;
+    font-size: 0.8rem;
+    color: #666;
+  }
+</style>
+
+<footer class="luxury-footer">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Columna 1: Marca y Descripción -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h5>MEDINA FRAGRANCES</h5>
+        <p>Curaduría exclusiva de perfumería original. Descubre el aroma perfecto que define tu esencia. Calidad y autenticidad garantizada en cada gota.</p>
+        <div class="social-icons mt-4">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Enlaces Rápidos -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Explorar</h6>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="decants.html">Decants</a></li>
+          <li><a href="marcas.html">Marcas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Ayuda y Legal -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Ayuda</h6>
+        <ul>
+          <li><a href="contacto.html">Soporte</a></li>
+          <li><a href="privacidad.html">Política de Privacidad</a></li>
+          <li><a href="terminos.html">Términos y Condiciones</a></li>
+          <li><a href="#">Envíos y Devoluciones</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Newsletter y Pagos -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h6>Newsletter</h6>
+        <p class="mb-3">Suscríbete para recibir ofertas exclusivas y novedades.</p>
+        <form>
+          <input type="email" class="newsletter-input" placeholder="Tu correo electrónico">
+          <button type="submit" class="btn-subscribe">Suscribirse</button>
+        </form>
+        
+        <div class="mt-4">
+          <h6 style="margin-bottom: 15px;">Pagos Seguros</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark p-2">Visa</span>
+            <span class="badge bg-light text-dark p-2">Mastercard</span>
+            <span class="badge bg-light text-dark p-2">Yape</span>
+            <span class="badge bg-light text-dark p-2">Plin</span>
+            <span class="badge bg-light text-dark p-2">BCP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de Copyright -->
+    <div class="row copyright-bar align-items-center">
+      <div class="col-md-6 text-center text-md-start">
+        &copy; 2026 Medina Fragrances. Todos los derechos reservados.
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <i class="bi bi-shield-lock-fill me-1"></i> Compra 100% Segura y Encriptada
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- =========================================
+       OFFCANVAS DEL CARRITO
+       ========================================= -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+        TU CARRITO (<span class="cart-count-text">0</span>)
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <div id="offcanvas-cart-items" class="flex-grow-1 overflow-auto p-3">
+        <div class="text-center py-5 text-muted">
+          <i class="bi bi-bag-x display-4 d-block mb-3"></i>
+          <p class="mb-0">Tu carrito está vacío</p>
+          <small>Agrega productos del catálogo</small>
+        </div>
+      </div>
+
+      <div class="border-top p-3 bg-light" id="offcanvas-cart-summary" style="display: none;">
+        <div class="mb-2">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Subtotal</span>
+            <span class="fw-bold" id="offcanvas-subtotal">S/. 0.00</span>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Envío</span>
+            <span class="text-success fw-bold" id="offcanvas-shipping">GRATIS</span>
+          </div>
+          <small class="text-muted d-block mb-3" id="offcanvas-shipping-msg">
+            ¡Envío gratis en compras mayores a S/. 350!
+          </small>
+        </div>
+        
+        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+          <span class="fw-bold fs-5">Total</span>
+          <span class="fw-bold fs-5 text-danger" id="offcanvas-total">S/. 0.00</span>
+        </div>
+        
+        <button class="btn btn-dark w-100 mb-2 py-3 fw-bold" onclick="proceedToCheckout()">
+          <i class="bi bi-lock me-2"></i>PROCEDER AL PAGO
+        </button>
+        
+        <a href="carrito.html" class="text-center d-block text-decoration-none small text-muted">
+          Ver carrito completo →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main/main.js"></script>
+</body>
+</html>
